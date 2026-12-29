@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYM GLADIATOR | Fuerza, Tecnología y Resultados</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        gym: {
+                            dark: '#0a0a0c',
+                            card: '#131317',
+                            border: '#24242b',
+                            neon: '#a3e635',
+                            neonHover: '#84cc16',
+                            accent: '#f97316',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0c; }
+        ::-webkit-scrollbar-thumb { background: #24242b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a3e635; }
+
+        .neon-glow { box-shadow: 0 0 24px rgba(163, 230, 53, 0.28); }
+        .neon-glow-sm { box-shadow: 0 0 12px rgba(163, 230, 53, 0.22); }
+
+        .glass-nav {
+            background: rgba(10, 10, 12, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .hero-pattern {
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(163, 230, 53, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 80% 70%, rgba(249, 115, 22, 0.10) 0%, transparent 45%);
+        }
+
+        /* CSS extra para GIFs y animaciones */
+        .gif-frame {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(163, 230, 53, 0.35);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+        }
+        .gif-frame::after {
+            content: "GIF";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            color: #0a0a0c;
+            background: #a3e635;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-weight: 700;
+            z-index: 3;
+        }
+        .gif-scanline::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 3px,
+                rgba(163, 230, 53, 0.05) 4px
+            );
+            pointer-events: none;
+            z-index: 2;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .float-slow { animation: floatSlow 4.5s ease-in-out infinite; }
+
+        @keyframes neonPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(163, 230, 53, 0.45); }
+            50% { box-shadow: 0 0 0 10px rgba(163, 230, 53, 0); }
+        }
+        .neon-ring { animation: neonPulse 2.4s infinite; }
+    </style>
+</head>
+<body class="bg-gym-dark text-zinc-100 font-sans antialiased selection:bg-gym-neon selection:text-black overflow-x-hidden">
+
+    <!-- ==================== BARRA DE NAVEGACIÓN ==================== -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-gym-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#inicio" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gym-neon flex items-center justify-center text-black transform group-hover:rotate-12 transition-transform neon-glow-sm">
+                        <i data-lucide="dumbbell" class="w-6 h-6 stroke-[2.5]"></i>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-display text-2xl font-bold tracking-wider text-white">GYM<span class="text-gym-neon">GLADIATOR</span></span>
+                        <span class="text-[10px] tracking-[0.25em] text-zinc-400 uppercase font-medium">Fitness Club</span>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                    <a href="#inicio" class="px-4 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-gym-neon hover:bg-white/5 transition-colors">Inicio</a>
+                    <a href="#rutinas" class="px-4 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-gym-neon hover:bg-white/5 transition-colors">Rutinas</a>
+                    <a href="#ia-generator" class="px-4 py-2 rounded-lg text-sm font-medium text-gym-neon bg-gym-neon/10 border border-gym-neon/20 hover:bg-gym-neon/20 transition-all flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i> Rutina con IA
+                    </a>
+                    <a href="#ubicacion" class="px-4 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-gym-neon hover:bg-white/5 transition-colors">Ubicación</a>
+                </div>
+
+                <div class="hidden md:flex items-center gap-3">
+                    <button id="nav-account-btn" onclick="openAccountModal()" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 border border-gym-border hover:border-gym-neon text-sm font-semibold text-white transition-all group">
+                        <i data-lucide="user" class="w-4 h-4 text-gym-neon group-hover:scale-110 transition-transform"></i>
+                        <span id="nav-account-text">Mi Cuenta</span>
+                    </button>
+                </div>
+
+                <div class="flex md:hidden items-center gap-2">
+                    <button onclick="openAccountModal()" class="p-2.5 rounded-xl bg-zinc-900 border border-gym-border text-gym-neon" aria-label="Mi Cuenta">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </button>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl bg-zinc-900 border border-gym-border text-zinc-200 hover:text-gym-neon" aria-label="Menú">
+                        <i data-lucide="menu" id="menu-icon" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden border-t border-gym-border bg-gym-dark/95 px-4 pt-3 pb-5 space-y-2">
+            <a href="#inicio" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-white/5 hover:text-gym-neon">Inicio</a>
+            <a href="#rutinas" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-white/5 hover:text-gym-neon">Rutinas</a>
+            <a href="#ia-generator" onclick="toggleMobileMenu()" class="flex items-center gap-2 px-4 py-3 rounded-xl text-base font-medium text-gym-neon bg-gym-neon/10 border border-gym-neon/20">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> Rutina con IA
+            </a>
+            <a href="#ubicacion" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-zinc-200 hover:bg-white/5 hover:text-gym-neon">Ubicación y Dirección</a>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO ==================== -->
+    <section id="inicio" class="relative min-h-screen flex items-center pt-20 overflow-hidden hero-pattern">
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gym-neon/10 border border-gym-neon/30 text-gym-neon text-xs font-semibold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-gym-neon animate-ping"></span>
+                        Nuevo: Entrenador Personal con IA
+                    </div>
+
+                    <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold uppercase leading-[1.05] tracking-tight text-white">
+                        Supera tus <span class="text-transparent bg-clip-text bg-gradient-to-r from-gym-neon to-emerald-400">límites</span>.<br>
+                        Forja tu mejor versión.
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-zinc-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Equipamiento de alto rendimiento, rutinas estructuradas y un generador con <strong class="text-white">IA entrenadora</strong> que arma tu plan según tu nivel, equipo y molestias.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#ia-generator" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gym-neon hover:bg-gym-neonHover text-black font-bold text-base transition-all transform hover:-translate-y-0.5 neon-glow flex items-center justify-center gap-2">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            Crear Rutina con IA
+                        </a>
+                        <a href="https://maps.app.goo.gl/nPUV4XSwPDDk49Tu7?g_st=ic" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white border border-gym-border hover:border-gym-neon font-semibold text-base transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-gym-accent"></i>
+                            Ver Ubicación Maps
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-gym-border/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="font-display text-3xl sm:text-4xl font-bold text-white">+1,500</div>
+                            <div class="text-xs sm:text-sm text-zinc-400 mt-0.5">Miembros activos</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-3xl sm:text-4xl font-bold text-gym-neon">IA Live</div>
+                            <div class="text-xs sm:text-sm text-zinc-400 mt-0.5">Planes al instante</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-3xl sm:text-4xl font-bold text-white">GPS</div>
+                            <div class="text-xs sm:text-sm text-zinc-400 mt-0.5">Ruta directa</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta GIF derecha -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl bg-gym-card border border-gym-border p-5 shadow-2xl float-slow">
+                        <div class="gif-frame gif-scanline rounded-2xl h-64 mb-4">
+                            <img
+                                src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaG51a3M4cGR3d3Z6N3h6eG5oZnJ6N3h6eG5oZnJ6N3h6eG5o/3o7TKWineXbdTWx8eA/giphy.gif"
+                                alt="GIF de entrenamiento de fuerza en gimnasio"
+                                onerror="this.src='https://placehold.co/800x600/131317/a3e635?text=GYM+GLADIATOR+GIF'"
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 border border-gym-border">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-gym-neon/15 flex items-center justify-center text-gym-neon neon-ring">
+                                        <i data-lucide="cpu" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-white">Motor IA Gemini + Respaldo</p>
+                                        <p class="text-xs text-zinc-400">Genera JSON o plan local sin fallos</p>
+                                    </div>
+                                </div>
+                                <span class="w-2.5 h-2.5 rounded-full bg-gym-neon"></span>
+                            </div>
+                            <a href="https://maps.app.goo.gl/nPUV4XSwPDDk49Tu7?g_st=ic" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 border border-gym-border hover:border-gym-neon transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-gym-accent/15 flex items-center justify-center text-gym-accent">
+                                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-white">Ubicación Oficial</p>
+                                        <p class="text-xs text-zinc-400">maps.app.goo.gl/nPUV4XSwPDDk49Tu7</p>
+                                    </div>
+                                </div>
+                                <i data-lucide="external-link" class="w-4 h-4 text-gym-neon"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== RUTINAS ==================== -->
+    <section id="rutinas" class="py-20 lg:py-28 bg-gym-dark border-t border-gym-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-gym-neon font-semibold text-sm uppercase tracking-widest flex items-center gap-2">
+                        <i data-lucide="list-checks" class="w-4 h-4"></i> Programas Estructurados
+                    </span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-white uppercase mt-2">
+                        Nuestras <span class="text-gym-neon">Rutinas</span>
+                    </h2>
+                </div>
+
+                <div class="flex flex-wrap gap-2" id="routine-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-gym-neon text-black">Todas</button>
+                    <button data-filter="Fuerza" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-gym-card border border-gym-border text-zinc-300 hover:border-gym-neon">Fuerza</button>
+                    <button data-filter="Hipertrofia" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-gym-card border border-gym-border text-zinc-300 hover:border-gym-neon">Hipertrofia</button>
+                    <button data-filter="Cardio" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-gym-card border border-gym-border text-zinc-300 hover:border-gym-neon">Cardio</button>
+                    <button data-filter="Principiante" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-gym-card border border-gym-border text-zinc-300 hover:border-gym-neon">Principiante</button>
+                </div>
+            </div>
+
+            <div id="routines-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- ==================== GENERADOR IA ==================== -->
+    <section id="ia-generator" class="py-20 lg:py-28 bg-[#0e0e11] border-t border-gym-border relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gym-neon/10 border border-gym-neon/30 text-gym-neon text-xs font-bold uppercase tracking-widest mb-4">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i> IA Entrenadora Activa
+                </span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-white uppercase">
+                    Generador de Rutina <span class="text-gym-neon">Inteligente</span>
+                </h2>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-5 bg-gym-card border border-gym-border rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
+                    <div class="gif-frame rounded-2xl h-36">
+                        <img
+                            src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExd2Z6cDJ4Z2x0a2J2b3h3N3h6eG5oZnJ6N3h6eG5oZnJ6N3h6eG5o/l0HlBO7eyXzSZkJri/giphy.gif"
+                            alt="GIF de enfoque y acondicionamiento"
+                            onerror="this.src='https://placehold.co/800x300/131317/a3e635?text=IA+COACH+GIF'"
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+
+                    <form id="ai-routine-form" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gym-neon mb-1.5">Gemini API Key (opcional — usa respaldo si está vacía)</label>
+                            <div class="flex gap-2">
+                                <input type="password" id="ai-api-key" placeholder="AIzaSy..." class="w-full px-4 py-2.5 rounded-xl bg-zinc-900 border border-gym-border text-white text-sm focus:outline-none focus:border-gym-neon">
+                                <button type="button" onclick="clearApiKey()" class="px-3 py-2.5 rounded-xl bg-zinc-800 border border-gym-border text-xs text-zinc-300 hover:text-white">Limpiar</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-zinc-300 mb-1.5">Objetivo Principal</label>
+                            <select id="ai-goal" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-gym-border text-white focus:outline-none focus:border-gym-neon">
+                                <option value="Ganar masa muscular (Hipertrofia)">Ganar masa muscular (Hipertrofia)</option>
+                                <option value="Perder grasa y definir">Perder grasa y definir</option>
+                                <option value="Aumentar fuerza máxima">Aumentar fuerza máxima</option>
+                                <option value="Mejorar resistencia y condición física">Mejorar resistencia y condición</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-zinc-300 mb-1.5">Experiencia</label>
+                                <select id="ai-level" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-gym-border text-white focus:outline-none focus:border-gym-neon">
+                                    <option value="Principiante">Principiante</option>
+                                    <option value="Intermedio" selected>Intermedio</option>
+                                    <option value="Avanzado">Avanzado</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-zinc-300 mb-1.5">Días / Semana</label>
+                                <select id="ai-days" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-gym-border text-white focus:outline-none focus:border-gym-neon">
+                                    <option value="2">2 días</option>
+                                    <option value="3" selected>3 días</option>
+                                    <option value="4">4 días</option>
+                                    <option value="5">5 días</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-zinc-300 mb-1.5">Equipo Disponible</label>
+                            <select id="ai-equipment" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-gym-border text-white focus:outline-none focus:border-gym-neon">
+                                <option value="Gimnasio completo">Gimnasio completo</option>
+                                <option value="Solo mancuernas y banco">Solo mancuernas y banco</option>
+                                <option value="Peso corporal / Calistenia">Peso corporal / Calistenia</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-zinc-300 mb-1.5">Lesiones o notas (Opcional)</label>
+                            <textarea id="ai-notes" rows="2" placeholder="Ej: Molestia en rodilla, sesiones de 45 min..." class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-gym-border text-white placeholder-zinc-500 focus:outline-none focus:border-gym-neon resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" id="ai-generate-btn" class="w-full py-4 rounded-xl bg-gym-neon hover:bg-gym-neonHover text-black font-bold text-base transition-all neon-glow flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            <span>Generar Mi Rutina con IA</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-7 bg-gym-card border border-gym-border rounded-3xl p-6 sm:p-8 min-h-[480px] flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-gym-border mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-gym-neon/10 border border-gym-neon/30 flex items-center justify-center text-gym-neon">
+                                <i data-lucide="bot" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display text-xl font-bold text-white uppercase">Tu Plan Personalizado</h3>
+                                <p class="text-xs text-zinc-400" id="ai-status-text">Esperando tus parámetros...</p>
+                            </div>
+                        </div>
+                        <button id="save-ai-routine-btn" onclick="saveCurrentAIRoutine()" class="hidden px-4 py-2 rounded-xl bg-zinc-800 hover:bg-gym-neon hover:text-black border border-gym-border text-sm font-semibold text-white transition-all flex items-center gap-2">
+                            <i data-lucide="bookmark-plus" class="w-4 h-4"></i> Guardar en mi Cuenta
+                        </button>
+                    </div>
+
+                    <div id="ai-empty-state" class="flex-1 flex flex-col items-center justify-center text-center py-12 px-4">
+                        <div class="w-16 h-16 rounded-2xl bg-zinc-900 border border-gym-border flex items-center justify-center text-zinc-500 mb-4">
+                            <i data-lucide="dumbbell" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-white mb-2">Listo para entrenar inteligente</h4>
+                        <p class="text-sm text-zinc-400 max-w-sm">Presiona <strong class="text-gym-neon">"Generar Mi Rutina con IA"</strong> para recibir tu plan semanal.</p>
+                    </div>
+
+                    <div id="ai-loading-state" class="hidden flex-1 flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-14 h-14 rounded-full border-4 border-gym-border border-t-gym-neon animate-spin mb-5"></div>
+                        <h4 class="text-lg font-semibold text-white mb-1">Diseñando tu rutina ideal...</h4>
+                    </div>
+
+                    <div id="ai-result-container" class="hidden flex-1 space-y-6 overflow-y-auto max-h-[600px] pr-2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== UBICACIÓN ==================== -->
+    <section id="ubicacion" class="py-20 lg:py-28 bg-gym-dark border-t border-gym-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <span class="text-gym-neon font-semibold text-sm uppercase tracking-widest flex items-center gap-2">
+                    <i data-lucide="map-pin" class="w-4 h-4"></i> Encuéntranos
+                </span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-white uppercase mt-2">
+                    Ubicación y <span class="text-gym-neon">Horarios</span>
+                </h2>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                <div class="lg:col-span-5 bg-gym-card border border-gym-border rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-8">
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gym-neon/10 border border-gym-neon/20 flex items-center justify-center text-gym-neon shrink-0">
+                                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-bold text-white uppercase tracking-wide">Dirección Física</h3>
+                                <p class="text-zinc-400 text-sm mt-1 leading-relaxed">
+                                    Av. Teyahualco / Zona Metropolitana<br>
+                                    Enlace directo verificado en Google Maps.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gym-accent/10 border border-gym-accent/20 flex items-center justify-center text-gym-accent shrink-0">
+                                <i data-lucide="clock" class="w-6 h-6"></i>
+                            </div>
+                            <div class="w-full">
+                                <h3 class="text-base font-bold text-white uppercase tracking-wide">Horarios</h3>
+                                <ul class="text-sm text-zinc-400 mt-2 space-y-1.5">
+                                    <li class="flex justify-between"><span>Lun - Vie</span><span class="text-white font-medium">06:00 AM - 10:00 PM</span></li>
+                                    <li class="flex justify-between"><span>Sábados</span><span class="text-white font-medium">06:00 AM - 02:00 PM</span></li>
+                                    <li class="flex justify-between"><span>Domingos</span><span class="text-zinc-500 font-medium">Cerrado</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://maps.app.goo.gl/nPUV4XSwPDDk49Tu7?g_st=ic" target="_blank" rel="noopener noreferrer" class="w-full py-4 rounded-xl bg-gym-neon hover:bg-gym-neonHover text-black font-bold text-sm transition-all flex items-center justify-center gap-2 neon-glow-sm">
+                        <i data-lucide="navigation" class="w-4 h-4"></i>
+                        Abrir Ubicación en Google Maps
+                    </a>
+                </div>
+
+                <div class="lg:col-span-7 rounded-3xl overflow-hidden border border-gym-border bg-gym-card min-h-[380px] relative p-6 flex flex-col justify-between">
+                    <div class="gif-frame gif-scanline rounded-2xl h-64">
+                        <img
+                            src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2x2eG5oZnJ6N3h6eG5oZnJ6N3h6eG5oZnJ6N3h6eG5o/26BRv0ThflsHCqDrG/giphy.gif"
+                            alt="GIF de ruta y ubicación en mapa"
+                            onerror="this.src='https://placehold.co/900x420/131317/a3e635?text=MAPA+GYM+GLADIATOR'"
+                            class="w-full h-full object-cover"
+                        >
+                    </div>
+                    <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gym-dark/90 border border-gym-border rounded-2xl px-5 py-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-3 h-3 rounded-full bg-gym-neon animate-pulse"></span>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Gym Gladiator — Ubicación Oficial</p>
+                                <p class="text-xs text-zinc-400 break-all">https://maps.app.goo.gl/nPUV4XSwPDDk49Tu7?g_st=ic</p>
+                            </div>
+                        </div>
+                        <a href="https://maps.app.goo.gl/nPUV4XSwPDDk49Tu7?g_st=ic" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-gym-neon hover:text-black text-xs font-bold text-white transition-colors shrink-0">
+                            Ir ahora
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MODALES Y TOAST ==================== -->
+    <div id="routine-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-gym-card border border-gym-border rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-6 border-b border-gym-border flex items-start justify-between gap-4">
+                <div>
+                    <span id="modal-routine-tag" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-gym-neon/10 text-gym-neon border border-gym-neon/20 mb-2">Fuerza</span>
+                    <h3 id="modal-routine-title" class="font-display text-2xl sm:text-3xl font-bold text-white uppercase">Título</h3>
+                    <p id="modal-routine-meta" class="text-sm text-zinc-400 mt-1"></p>
+                </div>
+                <button onclick="closeRoutineModal()" class="p-2 rounded-xl bg-zinc-900 border border-gym-border text-zinc-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto flex-1 space-y-4">
+                <p id="modal-routine-desc" class="text-zinc-300 text-sm"></p>
+                <div class="space-y-3" id="modal-routine-exercises"></div>
+            </div>
+            <div class="p-5 border-t border-gym-border bg-zinc-900/50 flex justify-end gap-3">
+                <button onclick="savePredefinedRoutineToAccount()" class="px-5 py-2.5 rounded-xl bg-gym-neon text-black font-bold text-sm">Guardar en mi cuenta</button>
+                <button onclick="closeRoutineModal()" class="px-5 py-2.5 rounded-xl bg-zinc-800 text-white font-semibold text-sm">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="account-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-gym-card border border-gym-border rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-6 border-b border-gym-border flex items-center justify-between">
+                <h3 id="account-modal-title" class="font-display text-2xl font-bold text-white uppercase">Mi Cuenta</h3>
+                <button onclick="closeAccountModal()" class="p-2 rounded-xl bg-zinc-900 border border-gym-border text-zinc-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto flex-1">
+                <div id="auth-view">
+                    <form id="auth-form" class="space-y-4">
+                        <input type="email" id="auth-email" required placeholder="atleta@correo.com" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-gym-border text-white">
+                        <input type="password" id="auth-password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-gym-border text-white">
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gym-neon text-black font-bold text-sm">Entrar</button>
+                    </form>
+                </div>
+                <div id="profile-view" class="hidden space-y-4">
+                    <div class="p-4 rounded-2xl bg-zinc-900 border border-gym-border">
+                        <h4 id="profile-name" class="font-bold text-white">Atleta</h4>
+                        <p id="profile-email" class="text-xs text-zinc-400"></p>
+                    </div>
+                    <div id="saved-routines-list" class="space-y-2"></div>
+                    <button onclick="logoutUser()" class="w-full py-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 font-semibold text-sm">Cerrar Sesión</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 right-6 z-[70] hidden">
+        <div class="bg-zinc-900 border border-gym-neon/50 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+            <i data-lucide="check-circle-2" id="toast-icon" class="w-5 h-5 text-gym-neon"></i>
+            <span id="toast-message" class="text-sm font-medium"></span>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const STORAGE_KEY = 'gym_gladiator_gemini_key';
+        let currentUser = null;
+        let savedRoutines = [];
+        let currentModalRoutine = null;
+        let lastGeneratedAIRoutine = null;
+
+        const keyInput = document.getElementById('ai-api-key');
+        keyInput.value = localStorage.getItem(STORAGE_KEY) || '';
+        keyInput.addEventListener('change', () => {
+            localStorage.setItem(STORAGE_KEY, keyInput.value.trim());
+        });
+
+        function clearApiKey() {
+            localStorage.removeItem(STORAGE_KEY);
+            keyInput.value = '';
+            showToast('API Key eliminada del navegador.');
+        }
+
+        const predefinedRoutines = [
+            {
+                id: 'r1', title: 'Potencia Total 5x5', category: 'Fuerza', duration: '55 min', level: 'Intermedio',
+                image: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaG51a3M4cGR3d3Z6N3h6eG5oZnJ6N3h6eG5oZnJ6N3h6eG5o/3o7TKWineXbdTWx8eA/giphy.gif',
+                description: 'Levantamientos compuestos para fuerza base.',
+                exercises: [
+                    { name: 'Sentadilla con Barra', sets: '5 series', reps: '5 reps', rest: '3 min' },
+                    { name: 'Press de Banca Plano', sets: '5 series', reps: '5 reps', rest: '3 min' }
+                ]
+            },
+            {
+                id: 'r2', title: 'Hipertrofia Push / Pull', category: 'Hipertrofia', duration: '60 min', level: 'Intermedio',
+                image: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExd2Z6cDJ4Z2x0a2J2b3h3N3h6eG5oZnJ6N3h6eG5oZnJ6N3h6eG5o/l0HlBO7eyXzSZkJri/giphy.gif',
+                description: 'Volumen enfocado en torso y brazos.',
+                exercises: [
+                    { name: 'Press Inclinado Mancuernas', sets: '4 series', reps: '10-12 reps', rest: '90 seg' },
+                    { name: 'Jalón al Pecho', sets: '4 series', reps: '10-12 reps', rest: '90 seg' }
+                ]
+            },
+            {
+                id: 'r3', title: 'Metabolic Burn HIIT', category: 'Cardio', duration: '35 min', level: 'Todos',
+                image: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2x2eG5oZnJ6N3h6eG5oZnJ6N3h6eG5oZnJ6N3h6eG5o/26BRv0ThflsHCqDrG/giphy.gif',
+                description: 'Circuito metabólico de alta intensidad.',
+                exercises: [
+                    { name: 'Burpees', sets: '4 rondas', reps: '40 seg', rest: '20 seg' },
+                    { name: 'Mountain Climbers', sets: '4 rondas', reps: '45 seg', rest: '15 seg' }
+                ]
+            }
+        ];
+
+        function renderRoutines(filter = 'all') {
+            const grid = document.getElementById('routines-grid');
+            const list = filter === 'all' ? predefinedRoutines : predefinedRoutines.filter(r => r.category === filter);
+            grid.innerHTML = list.map(r => `
+                <article onclick="openRoutineModal('${r.id}')" class="group cursor-pointer rounded-3xl bg-gym-card border border-gym-border hover:border-gym-neon/70 overflow-hidden transition-all hover:-translate-y-1 flex flex-col">
+                    <div class="gif-frame h-48">
+                        <img src="${r.image}" alt="${r.title}" onerror="this.src='https://placehold.co/800x500/131317/a3e635?text=RUTINA'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-gym-neon uppercase">${r.category}</span>
+                            <h3 class="font-display text-2xl font-bold text-white uppercase mt-1">${r.title}</h3>
+                            <p class="text-zinc-400 text-sm mt-2">${r.description}</p>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-gym-border flex justify-between text-xs text-zinc-400">
+                            <span>${r.duration}</span>
+                            <span class="text-white font-semibold">Ver ejercicios →</span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-gym-card border border-gym-border text-zinc-300 hover:border-gym-neon';
+                });
+                btn.className = 'filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-gym-neon text-black';
+                renderRoutines(btn.dataset.filter);
+            });
+        });
+        renderRoutines();
+
+        function buildFallbackPlan(goal, level, days, equipment, notes) {
+            const count = Number(days) || 3;
+            const splits = ['Tren Superior / Empuje', 'Tren Inferior / Fuerza', 'Espalda, Hombro y Core', 'Full Body Metabólico', 'Brazos y Condición'];
+            const dias = Array.from({ length: count }, (_, i) => ({
+                dia: `Día ${i + 1}: ${splits[i % splits.length]}`,
+                ejercicios: [
+                    { nombre: `Ejercicio Principal (${equipment})`, series: level === 'Principiante' ? '3x12' : '4x8-10', descanso: '90 seg', tip: 'Controla la fase excéntrica.' },
+                    { nombre: 'Trabajo Accesorio + Core', series: '3x15', descanso: '60 seg', tip: notes ? `Ajustado a: ${notes}` : 'Mantén postura neutra.' }
+                ]
+            }));
+            return {
+                titulo: `Plan ${goal.split(' ')[0]} (${count} días)`,
+                resumen: `Rutina local de respaldo para nivel ${level} usando ${equipment}. Agrega tu Gemini API Key para generación en vivo.`,
+                dias,
+                consejo_extra: 'Prioriza 7-8 horas de sueño y proteína suficiente.'
+            };
+        }
+
+        function parseJsonLoose(text) {
+            const cleaned = text.replace(/```json|```/gi, '').trim();
+            return JSON.parse(cleaned);
+        }
+
+        document.getElementById('ai-routine-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const apiKey = keyInput.value.trim();
+            const goal = document.getElementById('ai-goal').value;
+            const level = document.getElementById('ai-level').value;
+            const days = document.getElementById('ai-days').value;
+            const equipment = document.getElementById('ai-equipment').value;
+            const notes = document.getElementById('ai-notes').value.trim();
+
+            const emptyState = document.getElementById('ai-empty-state');
+            const loadingState = document.getElementById('ai-loading-state');
+            const resultContainer = document.getElementById('ai-result-container');
+            const statusText = document.getElementById('ai-status-text');
+            const saveBtn = document.getElementById('save-ai-routine-btn');
+
+            emptyState.classList.add('hidden');
+            resultContainer.classList.add('hidden');
+            saveBtn.classList.add('hidden');
+            loadingState.classList.remove('hidden');
+            statusText.textContent = apiKey ? 'Consultando Gemini API...' : 'Generando con motor local de respaldo...';
+
+            const prompt = `Crea una rutina en español como JSON válido: {"titulo":"","resumen":"","dias":[{"dia":"","ejercicios":[{"nombre":"","series":"","descanso":"","tip":""}]}],"consejo_extra":""}. Objetivo: ${goal}, Nivel: ${level}, Días: ${days}, Equipo: ${equipment}, Notas: ${notes || 'Ninguna'}.`;
+
+            try {
+                let plan;
+                if (apiKey) {
+                    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }],
+                            generationConfig: { responseMimeType: 'application/json' }
+                        })
+                    });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const data = await res.json();
+                    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                    plan = parseJsonLoose(rawText);
+                    statusText.textContent = '¡Rutina generada con Gemini IA!';
+                } else {
+                    plan = buildFallbackPlan(goal, level, days, equipment, notes);
+                    statusText.textContent = 'Rutina generada (modo respaldo sin API Key).';
+                }
+
+                renderAIRoutine(plan, goal);
+                lastGeneratedAIRoutine = { title: plan.titulo, type: goal, date: new Date().toLocaleDateString('es-MX'), source: apiKey ? 'Gemini IA' : 'Respaldo IA' };
+                saveBtn.classList.remove('hidden');
+            } catch (err) {
+                console.error(err);
+                const plan = buildFallbackPlan(goal, level, days, equipment, notes);
+                renderAIRoutine(plan, goal);
+                statusText.textContent = 'API no disponible; se mostró plan de respaldo.';
+                showToast('No se pudo conectar con Gemini; usé respaldo local.', 'info');
+            } finally {
+                loadingState.classList.add('hidden');
+                lucide.createIcons();
+            }
+        });
+
+        function renderAIRoutine(plan, goal) {
+            const container = document.getElementById('ai-result-container');
+            container.innerHTML = `
+                <div class="p-5 rounded-2xl bg-gym-neon/10 border border-gym-neon/30">
+                    <span class="text-[11px] font-bold text-gym-neon uppercase">${goal}</span>
+                    <h4 class="font-display text-2xl font-bold text-white uppercase mt-1">${plan.titulo}</h4>
+                    <p class="text-sm text-zinc-300 mt-1">${plan.resumen}</p>
+                </div>
+                ${(plan.dias || []).map(d => `
+                    <div class="rounded-2xl bg-zinc-900 border border-gym-border overflow-hidden">
+                        <div class="px-5 py-3 bg-white/5 font-display text-lg font-bold text-gym-neon uppercase">${d.dia}</div>
+                        <div class="p-4 space-y-2">
+                            ${(d.ejercicios || []).map(ex => `
+                                <div class="flex justify-between items-center p-3 rounded-xl bg-gym-card border border-gym-border/70 gap-3">
+                                    <div>
+                                        <p class="font-semibold text-white text-sm">${ex.nombre}</p>
+                                        <p class="text-xs text-zinc-400">${ex.tip || ''}</p>
+                                    </div>
+                                    <div class="text-right shrink-0">
+                                        <span class="text-xs font-bold text-gym-neon">${ex.series}</span>
+                                        <p class="text-[11px] text-zinc-400">${ex.descanso}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `).join('')}
+            `;
+            container.classList.remove('hidden');
+        }
+
+        function openRoutineModal(id) {
+            const r = predefinedRoutines.find(x => x.id === id);
+            if (!r) return;
+            currentModalRoutine = r;
+            document.getElementById('modal-routine-tag').textContent = r.category;
+            document.getElementById('modal-routine-title').textContent = r.title;
+            document.getElementById('modal-routine-meta').textContent = `${r.duration} • ${r.level}`;
+            document.getElementById('modal-routine-desc').textContent = r.description;
+            document.getElementById('modal-routine-exercises').innerHTML = r.exercises.map(ex => `
+                <div class="flex justify-between p-3 rounded-xl bg-zinc-900 border border-gym-border">
+                    <span class="text-sm font-semibold text-white">${ex.name}</span>
+                    <span class="text-xs text-gym-neon">${ex.sets} • ${ex.reps} • Desc: ${ex.rest}</span>
+                </div>
+            `).join('');
+            const m = document.getElementById('routine-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeRoutineModal() {
+            const m = document.getElementById('routine-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function openAccountModal() {
+            updateAccountUI();
+            const m = document.getElementById('account-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeAccountModal() {
+            const m = document.getElementById('account-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        document.getElementById('auth-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('auth-email').value.trim();
+            currentUser = { name: email.split('@')[0], email };
+            showToast(`¡Bienvenido, ${currentUser.name}!`);
+            updateAccountUI();
+        });
+
+        function logoutUser() {
+            currentUser = null;
+            updateAccountUI();
+        }
+
+        function savePredefinedRoutineToAccount() {
+            if (!currentUser) { closeRoutineModal(); openAccountModal(); return; }
+            savedRoutines.unshift({ title: currentModalRoutine.title, source: 'Predefinida', date: new Date().toLocaleDateString('es-MX') });
+            showToast('¡Rutina guardada!');
+            closeRoutineModal();
+        }
+
+        function saveCurrentAIRoutine() {
+            if (!currentUser) { openAccountModal(); return; }
+            if (!lastGeneratedAIRoutine) return;
+            savedRoutines.unshift(lastGeneratedAIRoutine);
+            showToast('¡Rutina IA guardada!');
+        }
+
+        function updateAccountUI() {
+            const authView = document.getElementById('auth-view');
+            const profileView = document.getElementById('profile-view');
+            const navText = document.getElementById('nav-account-text');
+            if (currentUser) {
+                authView.classList.add('hidden');
+                profileView.classList.remove('hidden');
+                navText.textContent = currentUser.name;
+                document.getElementById('profile-name').textContent = currentUser.name;
+                document.getElementById('profile-email').textContent = currentUser.email;
+                document.getElementById('saved-routines-list').innerHTML = savedRoutines.map(r => `
+                    <div class="p-3 rounded-xl bg-zinc-900 border border-gym-border text-sm text-white">${r.title} <span class="text-xs text-zinc-400">(${r.source})</span></div>
+                `).join('') || '<p class="text-xs text-zinc-500">Sin rutinas guardadas.</p>';
+            } else {
+                authView.classList.remove('hidden');
+                profileView.classList.add('hidden');
+                navText.textContent = 'Mi Cuenta';
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function showToast(msg, type = 'success') {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            document.getElementById('toast-icon').setAttribute('data-lucide', type === 'success' ? 'check-circle-2' : 'info');
+            lucide.createIcons();
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 3000);
+        }
+    </script>
+</body>
+</html>
